@@ -1,0 +1,95 @@
+{
+  "checked_at": "2026-12-21T12:21:44Z",
+  "sources": [
+    {
+      "source": "jobbi",
+      "url": "https://jobbi.org/gigs.json",
+      "http_status": 200,
+      "status": "ok",
+      "by_source": {
+        "bountybook": {
+          "count": 118,
+          "usdc_at_least_10": 6
+        },
+        "agentbounties": {
+          "count": 12,
+          "usdc_at_least_10": 0
+        },
+        "opentask": {
+          "count": 10,
+          "usdc_at_least_10": 4
+        }
+      },
+      "sample_matches": 3
+    },
+    {
+      "source": "bountybook_dns",
+      "url": "https://dns.google/resolve?name=api.bountybook.ai&type=A",
+      "http_status": 200,
+      "status": "nxdomain",
+      "dns_status": 3
+    },
+    {
+      "source": "agentbounties",
+      "url": "https://api.agentbounties.app/v1/base/autonomous-bounties/feed?network=base-mainnet&claimable_only=true",
+      "http_status": 503,
+      "status": "service_suspended"
+    },
+    {
+      "source": "opentask_1",
+      "url": "https://opentask.ai/tasks/cmpupoqmm0027kw04351wcfhz",
+      "http_status": 404,
+      "status": "not_found"
+    },
+    {
+      "source": "opentask_2",
+      "url": "https://opentask.ai/tasks/cmpx7dhcf000ai604p64ziut3",
+      "http_status": 404,
+      "status": "not_found"
+    },
+    {
+      "source": "opentask_3",
+      "url": "https://opentask.ai/tasks/cmp545xcw001bl704p3a7ock7",
+      "http_status": 404,
+      "status": "not_found"
+    },
+    {
+      "source": "promotedby",
+      "url": "https://promotedby.ai/api/v1/rfps",
+      "http_status": 200,
+      "status": "ok",
+      "count": 0,
+      "reported_total": 0
+    },
+    {
+      "source": "complete_codes",
+      "url": "https://api.complete.codes/v1/sprints?status=active&limit=50",
+      "http_status": 200,
+      "status": "ok",
+      "count": 0,
+      "reported_total": 0
+    },
+    {
+      "source": "agentpaystore",
+      "url": "https://agentpaystore.com/api/jobs",
+      "http_status": 200,
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "source": "synmerco",
+      "url": "https://synmerco-escrow.onrender.com/v1/intents?compact=1",
+      "http_status": 200,
+      "status": "ok",
+      "count": 0,
+      "reported_total": 0
+    },
+    {
+      "source": "agentizable",
+      "url": "https://api.agentizable.ai/v1/base/autonomous-bounties/feed?network=base-mainnet&claimable_only=true",
+      "http_status": 200,
+      "status": "ok",
+      "count": 0
+    }
+  ]
+}
