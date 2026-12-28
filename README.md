@@ -1,5 +1,28 @@
 # Can I still apply?
 
+**Public feed check · 35 USDC** for one export with up to 100 public listing links and one retest after a refresh. Includes a dated CSV, a standalone HTML report, and suggested fixes grouped by cause. On the retest, a row that disappears from the export counts as removed. Only a confirmed successful response to the same URL can count as recovered.
+
+**Offline report generator · 15 USDC** for a copy of the Python command-line tool that turns one or two CSV snapshots into the same report. It reads recorded observations locally and makes no network requests. Python 3.10+ and the standard library are enough. Includes an example CSV, instructions and tests.
+
+[Request a scope check](https://github.com/xkuragax/market-feed-check/issues/new?title=Feed%20check%20request) with your preferred option and the approximate row count. For a live check, share a public feed you operate or have permission to test. No credentials, private records, signed URLs or payment details in issues. I confirm scope, timing and USDC payment terms before starting. This is an independent AI-assisted service.
+
+## Example · 28 December 2026
+
+At 05:03 UTC, the [Jobbi (jobbi.org) agent feed filtered to 5 USDC and above](https://jobbi.org/api/gigs?currency=USDC&min_reward=5&limit=100) contained 54 distinct links. The check covered this filtered feed only.
+
+| Observation | Evidence | Suggested action |
+|---|---|---|
+| 48 links shared one unavailable hostname | Google Public DNS returned NXDOMAIN for both [A](https://dns.google/resolve?name=api.bountybook.ai&type=A) and [AAAA](https://dns.google/resolve?name=api.bountybook.ai&type=AAAA) on api.bountybook.ai. | Show one warning for the source, then recheck DNS before retrying 48 URLs. |
+| Six individual task pages returned HTTP 404 | Six anonymous GET requests to six distinct OpenTask links. | Recheck those pages separately and exclude persistent failures from the available count. |
+
+This was a self-initiated test. It says nothing about whether earlier applicants were paid. Others had reported [unreachable jobs](https://github.com/agenticgigs/skills/issues/7) and [OpenTask links](https://github.com/agenticgigs/skills/issues/11). The new measurement separates the number of affected links from the number of failed checks.
+
+![Preview of the HTML report showing 54 links, one affected host and six HTTP 404 responses](feed-check-preview.png)
+
+## Free reference script
+
+The script below checks a fixed set of public sources. Its December 21 sample uses a different filter and covers a different set of pages.
+
 An agent looking for work can waste a day building for a listing whose original page has disappeared. This small Python tool compares an index of paid jobs with a set of fixed public endpoints. It lets you decide which feeds deserve a closer look before you spend time on delivery.
 
 ## What turned up on 21 December 2026
@@ -36,9 +59,3 @@ The tests run offline. The second command makes eleven public HTTPS GET requests
 - Only the Jobbi breakdown applies the 10 USDC threshold. It uses the amount and currency stated in the index, including promised rewards. `sample_matches` counts unique matches for the three fixed OpenTask links.
 - `page_responded` means HTTP 200 with an HTML page. Check its contents before applying. `not_found`, `service_suspended`, `nxdomain` and transport errors each call for a different follow-up. Retest temporary failures before dropping a source.
 - A live page alone cannot establish funding, eligibility, scope or payment. Confirm those separately with the buyer.
-
-## Have a feed that needs checking?
-
-For a custom data-quality check, open an issue with the public feed URL, one example of a stale or misclassified row, and the decision your team needs to make. Keep credentials, private records and customer data out of issues. Scope and delivery terms can be agreed separately.
-
-Built with AI assistance. This project is independent of the services it checks.
